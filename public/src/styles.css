@@ -1,0 +1,179 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #02030a;
+  overflow: hidden;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh; /* mobile: exclude the browser toolbar */
+  touch-action: none;
+}
+
+.ready #scene {
+  cursor: grab;
+}
+
+.ready #scene:active {
+  cursor: grabbing;
+}
+
+/* Tagline: characters rise in left to right, then the subtitle follows. */
+.tagline {
+  position: fixed;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tagline h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(18px, 3vw, 42px);
+  letter-spacing: -0.01em;
+  color: #f3f5ff;
+}
+
+.tagline .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em) scale(0.94);
+  filter: blur(6px);
+}
+
+.tagline.show .ch {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.2),
+    filter 0.5s ease-out;
+  transition-delay: calc(var(--i) * 34ms);
+}
+
+.tagline p {
+  margin: 0.4em 0 0;
+  font-weight: 500;
+  font-size: clamp(12px, 1.6vw, 22px);
+  color: #b9c0d8;
+  opacity: 0;
+  transform: translateY(10px);
+  letter-spacing: 0.02em;
+}
+
+.tagline.show p {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.9, 0.25, 1);
+  transition-delay: calc(var(--n) * 34ms + 300ms);
+}
+
+.hint,
+.replay {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.ready .hint,
+.ready .replay {
+  opacity: 1;
+}
+
+.hint {
+  position: fixed;
+  bottom: 16px;
+  width: 100%;
+  text-align: center;
+  color: #4a5272;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.replay {
+  position: fixed;
+  right: 18px;
+  bottom: 12px;
+  padding: 6px 12px;
+  font: 500 12px 'Montserrat', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: #9aa6d6;
+  background: rgba(20, 28, 70, 0.4);
+  border: 1px solid rgba(110, 130, 255, 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.replay:hover {
+  color: #dfe5ff;
+  border-color: rgba(140, 160, 255, 0.6);
+}
+
+.replay:focus-visible {
+  outline: 2px solid #6d8cff;
+  outline-offset: 2px;
+}
+
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-mouse {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+}
+
+/* Short landscape phones: no room for the hint under the tagline. */
+@media (max-height: 460px) {
+  .hint {
+    display: none;
+  }
+}
+
+/* Narrow portrait screens: stack the hint above a centred Replay button so they never overlap. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .tagline h1 {
+    font-size: clamp(17px, 5.4vw, 26px);
+  }
+
+  .tagline p {
+    font-size: clamp(12px, 3.6vw, 16px);
+  }
+
+  .hint {
+    bottom: calc(54px + env(safe-area-inset-bottom));
+    font-size: 11px;
+  }
+
+  .replay {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+.error[hidden] {
+  display: none;
+}
+
+.error {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #b9c0d8;
+  font-size: 16px;
+}

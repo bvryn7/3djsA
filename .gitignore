@@ -1,0 +1,3 @@
+# Wrangler's local cache holds Cloudflare account details; never commit it.
+.wrangler/
+node_modules/
